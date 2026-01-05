@@ -1,7 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const button = document.getElementById("continueBtn");
+  const continueBtn = document.getElementById("continueBtn");
+  const giveUpBtn = document.getElementById("giveUpBtn");
   const countdownSpan = document.getElementById("countdown");
-  let secondsLeft = 15;
+  let secondsLeft = 30;
 
   // カウントダウン処理
   const countdown = setInterval(() => {
@@ -10,13 +11,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (secondsLeft <= 0) {
       clearInterval(countdown);
-      button.disabled = false;
-      button.textContent = "続ける";
+      continueBtn.disabled = false;
+      continueBtn.innerHTML = "それでも続ける";
     }
   }, 1000);
 
-  // ボタンクリック処理
-  button.addEventListener("click", () => {
+  // 「やめておく」ボタン
+  giveUpBtn.addEventListener("click", () => {
+    console.log("賢明な選択です！");
+    window.close();
+  });
+
+  // 「続ける」ボタン
+  continueBtn.addEventListener("click", () => {
     console.log("ボタンがクリックされました");
     chrome.runtime.sendMessage({ action: "allowAndNavigate" }, (response) => {
       console.log("メッセージ送信完了:", response);

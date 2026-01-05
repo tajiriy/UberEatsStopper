@@ -2,25 +2,202 @@
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
-    <title>ちょっと待って</title>
+    <title>ちょっと待って！</title>
     <style>
-      body {
-        font-family: sans-serif;
-        background: #f8f8f8;
-        text-align: center;
-        padding-top: 80px;
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
       }
-      button {
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .container {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 600px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      h1 {
+        font-size: 32px;
+        color: #2d3748;
+        margin-bottom: 20px;
+        line-height: 1.3;
+      }
+
+      .subtitle {
         font-size: 18px;
-        padding: 12px 24px;
+        color: #4a5568;
+        margin-bottom: 30px;
+        line-height: 1.6;
+      }
+
+      .alternatives {
+        background: #f7fafc;
+        border-left: 4px solid #48bb78;
+        padding: 20px;
+        margin: 30px 0;
+        border-radius: 8px;
+      }
+
+      .alternatives h2 {
+        font-size: 20px;
+        color: #2d3748;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .alternatives ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .alternatives li {
+        padding: 8px 0;
+        color: #2d3748;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .alternatives li::before {
+        content: "✓";
+        color: #48bb78;
+        font-weight: bold;
+        font-size: 18px;
+      }
+
+      .motivation {
+        background: #fef5e7;
+        border-left: 4px solid #f59e0b;
+        padding: 20px;
+        margin: 30px 0;
+        border-radius: 8px;
+      }
+
+      .motivation p {
+        color: #2d3748;
+        font-size: 16px;
+        line-height: 1.6;
+        margin: 8px 0;
+      }
+
+      .motivation strong {
+        color: #f59e0b;
+      }
+
+      .button-group {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+      }
+
+      button {
+        flex: 1;
+        font-size: 18px;
+        padding: 16px 24px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s;
+        white-space: nowrap;
+      }
+
+      #continueBtn {
+        background: #e2e8f0;
+        color: #a0aec0;
+        cursor: not-allowed;
+      }
+
+      #continueBtn:not(:disabled) {
+        background: #667eea;
+        color: white;
+        cursor: pointer;
+      }
+
+      #continueBtn:not(:disabled):hover {
+        background: #5a67d8;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+      }
+
+      #giveUpBtn {
+        background: #48bb78;
+        color: white;
+      }
+
+      #giveUpBtn:hover {
+        background: #38a169;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(72, 187, 120, 0.4);
+      }
+
+      .emoji {
+        font-size: 24px;
+      }
+
+      #countdown {
+        display: inline-block;
+        min-width: 1em;
       }
     </style>
   </head>
   <body>
-    <h1>本当に Uber Eats を開きますか？</h1>
-    <p>今の空腹は「必要」それとも「習慣」か、一度考えてみましょう。</p>
+    <div class="container">
+      <h1>🛑 ストップ！目標を思い出して！</h1>
+      <p class="subtitle">
+        あなたにはダイエットという目標があります。<br />
+        この注文は、本当に今日の自分に必要ですか？
+      </p>
 
-    <button id="continueBtn" disabled>続ける (<span id="countdown">15</span>秒)</button>
+      <div class="alternatives">
+        <h2><span class="emoji">💪</span>今できる賢い選択</h2>
+        <ul>
+          <li>低カロリーな自炊メニューを作る（カロリー管理できる！）</li>
+          <li>スーパーでサラダや鶏むね肉を買う（タンパク質重要）</li>
+          <li>水を飲んで10分待つ（空腹感が落ち着くかも）</li>
+          <li>軽い運動やストレッチをする（食欲が紛れます）</li>
+          <li>ヘルシーな外食を選ぶ（歩いてカロリー消費も）</li>
+        </ul>
+      </div>
+
+      <div class="motivation">
+        <p>
+          <strong>🎯 目標達成に近づく</strong> - Uber
+          Eatsは高カロリー・高脂質な選択になりがち
+        </p>
+        <p>
+          <strong>📊 カロリーコントロール</strong> -
+          自炊なら摂取カロリーを正確に管理できる
+        </p>
+        <p>
+          <strong>💰 お金も節約</strong> - 浮いたお金で新しい服やジム代に回せる
+        </p>
+        <p><strong>🏆 達成感を得る</strong> - 誘惑に勝つたびに自信がつく</p>
+      </div>
+
+      <div class="button-group">
+        <button id="giveUpBtn">やめておく</button>
+        <button id="continueBtn" disabled>
+          それでも続ける (<span id="countdown">30</span>秒)
+        </button>
+      </div>
+    </div>
 
     <script src="warning.js"></script>
   </body>
