@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Uber Eats Stopper",
+  "version": "1.0",
+  "description": "Uber Eats に入る前に一度立ち止まる",
+  "permissions": ["declarativeNetRequest"],
+  "host_permissions": ["https://www.ubereats.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "action": {
+    "default_title": "Uber Eats Stopper"
+  }
+}
